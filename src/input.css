@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+/* Design tokens: InterioNest Design System (tokens.json). */
+@theme {
+  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
+
+  --color-page: #f7f5f1;
+  --color-raised: #ffffff;
+  --color-sand: #e9e2d6;
+  --color-olive: #3e4a2e;
+  --color-on-olive: #f7f5f1;
+  --color-ink: #1f1e1a;
+  --color-muted: #5f5a50;
+  --color-line: #d8d1c4;
+  --color-sage: #9aa77f;
+  --color-olive-line: #7d8a68;
+  --color-olive-soft: #c9d3b4;
+  --color-olive-text: #dfe4d4;
+
+  --color-field: #c7bfb0;
+
+  /* Critically damped spring, no overshoot. */
+  --ease-spring: linear(0, 0.115, 0.322, 0.518, 0.673, 0.785, 0.862, 0.914, 0.947, 0.968, 0.982, 0.99, 0.995, 0.998, 1);
+
+  --radius-card: 28px;
+  --radius-tile: 20px;
+  --radius-pill: 999px;
+
+  --text-hero: 72px;
+  --text-hero--line-height: 1.05;
+  --text-display: 64px;
+  --text-display--line-height: 68px;
+  --text-heading: 40px;
+  --text-heading--line-height: 46px;
+  --text-title: 24px;
+  --text-title--line-height: 32px;
+  --text-label: 13px;
+  --text-label--line-height: 18px;
+  --text-stat: 36px;
+  --text-stat--line-height: 40px;
+}
+
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../vendor/inter/inter-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  body { @apply bg-page font-sans text-ink antialiased; }
+  a, button { transition: color .2s ease-in-out, background-color .2s ease-in-out, border-color .2s ease-in-out; }
+  :focus-visible { outline: 2px solid var(--color-olive); outline-offset: 3px; }
+  .on-dark :focus-visible, .on-image :focus-visible { outline-color: var(--color-page); }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1360px] px-5 md:px-10; }
+  .eyebrow { @apply text-label font-medium uppercase tracking-[2px] text-olive; }
+  .lead { @apply text-[17px] leading-relaxed text-muted; }
+  .icon-circle { @apply flex shrink-0 items-center justify-center rounded-pill; }
+  .photo { @apply absolute inset-0 size-full object-cover; }
+  /* v2 page furniture: 1400px card column, inner-page hero and display headings. */
+  .bay { @apply mx-auto w-full max-w-[1400px] px-3 md:px-5; }
+  .h1 { @apply text-[44px] font-light leading-[1.02] tracking-[-1.5px] md:text-[72px] md:tracking-[-2.5px] xl:text-[88px] xl:tracking-[-3px]; }
+  .h2 { @apply text-4xl font-light leading-[1.08] tracking-[-1.2px] md:text-[56px] md:tracking-[-1.5px]; }
+  .chip { @apply inline-flex items-center gap-2.5 rounded-pill border border-page/30 bg-page/15 px-4 py-2 text-label font-medium uppercase tracking-[2px] backdrop-blur-sm; }
+  .field { @apply w-full rounded-pill border border-field bg-page px-5 text-base font-normal text-ink focus:border-olive; }
+  .select { @apply cursor-pointer appearance-none bg-no-repeat pr-12; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231f1e1a' stroke-width='1.2'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E"); background-position: right 20px center; background-size: 16px; }
+}
+
+/* Buttons.
+   .btn        press feedback, on every button
+   .btn-fill   pill with an icon dot; on hover, colour floods out from the dot
+   .roll       clips an icon so a second arrow can roll in behind the first
+   Tones set the colours: btn-olive, btn-light, btn-ghost, btn-line. */
+@layer components {
+  .btn {
+    @apply cursor-pointer;
+    transition: color .25s ease-out, background-color .25s ease-out, border-color .25s ease-out, opacity .1s ease-out, transform .45s var(--ease-spring);
+  }
+
+  .btn-fill {
+    @apply relative isolate inline-flex items-center justify-between gap-5 overflow-hidden rounded-pill border py-2 pl-7 pr-2 text-base font-medium;
+    --dot: 48px;
+    background-color: var(--base); border-color: var(--edge); color: var(--text);
+  }
+  .btn-fill::before {
+    content: ""; position: absolute; z-index: -1; top: 50%; right: 8px;
+    width: var(--dot); height: var(--dot); margin-top: calc(var(--dot) / -2); border-radius: 50%;
+    background: var(--flood); transform: scale(0);
+    transition: transform .6s var(--ease-spring);
+  }
+  .btn-dot {
+    @apply flex shrink-0 items-center justify-center rounded-pill text-lg;
+    width: var(--dot); height: var(--dot);
+    background: var(--dot-bg); color: var(--dot-text);
+    transition: background-color .25s ease-out, color .25s ease-out;
+  }
+  .btn-sm { @apply gap-4 text-[15px]; --dot: 40px; }
+
+  .btn-olive { --base: var(--color-olive); --edge: transparent; --text: var(--color-on-olive); --flood: var(--color-ink); --text-on: var(--color-page); --dot-bg: var(--color-page); --dot-text: var(--color-olive); --dot-bg-on: var(--color-page); --dot-text-on: var(--color-ink); }
+  .btn-light { --base: var(--color-page); --edge: transparent; --text: var(--color-ink); --flood: var(--color-olive); --text-on: var(--color-page); --dot-bg: var(--color-olive); --dot-text: var(--color-on-olive); --dot-bg-on: var(--color-page); --dot-text-on: var(--color-olive); }
+  .btn-ghost { --base: transparent; --edge: color-mix(in srgb, var(--color-page) 50%, transparent); --text: var(--color-page); --flood: var(--color-page); --text-on: var(--color-ink); --dot-bg: var(--color-page); --dot-text: var(--color-ink); --dot-bg-on: var(--color-olive); --dot-text-on: var(--color-page); }
+  .btn-line { --base: transparent; --edge: var(--color-ink); --text: var(--color-ink); --flood: var(--color-ink); --text-on: var(--color-page); --dot-bg: var(--color-ink); --dot-text: var(--color-page); --dot-bg-on: var(--color-page); --dot-text-on: var(--color-ink); }
+
+  /* The waiting arrow sits 3rem behind the visible one, along its own direction. */
+  .roll { overflow: hidden; }
+  .roll i { position: relative; transition: transform .5s var(--ease-spring); }
+  .roll i::after { position: absolute; top: 0; right: 3rem; }
+  .roll .ph-arrow-right::after { content: "\e06c"; }
+  .roll .ph-arrow-up-right::after { content: "\e092"; top: 3rem; }
+
+  .btn-fill:focus-visible { color: var(--text-on); border-color: var(--flood); }
+  .btn-fill:focus-visible .btn-dot { background: var(--dot-bg-on); color: var(--dot-text-on); }
+  @media (hover: hover) {
+    .btn-fill:hover { color: var(--text-on); border-color: var(--flood); }
+    .btn-fill:hover .btn-dot { background: var(--dot-bg-on); color: var(--dot-text-on); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .btn:active { transform: scale(.97); transition-duration: .1s; }
+    .btn-fill:focus-visible::before { transform: scale(18); }
+    :is(.btn, .group):focus-visible .roll .ph-arrow-right { transform: translateX(3rem); }
+    :is(.btn, .group):focus-visible .roll .ph-arrow-up-right { transform: translate(3rem, -3rem); }
+    @media (hover: hover) {
+      .btn-fill:hover::before { transform: scale(18); }
+      :is(.btn, .group):hover .roll .ph-arrow-right { transform: translateX(3rem); }
+      :is(.btn, .group):hover .roll .ph-arrow-up-right { transform: translate(3rem, -3rem); }
+    }
+  }
+  /* Reduced motion: same colours, cross-faded in place. */
+  @media (prefers-reduced-motion: reduce) {
+    .btn { transition-property: color, background-color, border-color, opacity; }
+    .btn:active { opacity: .8; }
+    .btn-fill::before { inset: 0; width: auto; height: auto; margin: 0; border-radius: 0; transform: none; opacity: 0; transition: opacity .2s ease-out; }
+    .btn-fill:is(:hover, :focus-visible)::before { opacity: 1; }
+  }
+}
+
+/* Picker: the hero bar's dropdowns. main.js builds the button and list from a
+   native <select>, which stays in the form and is what shows without JS. */
+@layer components {
+  .picker { @apply relative min-w-0 flex-1 px-4 py-2; }
+  .picker[data-ready] { @apply p-0; }
+  .picker-label { @apply block text-xs font-medium text-muted; }
+  .picker-native { @apply -ml-1 w-full cursor-pointer bg-transparent text-base text-ink; }
+  .picker[data-ready] > :is(.picker-label, .picker-native) { @apply sr-only; }
+
+  .picker-button { @apply flex w-full cursor-pointer items-center gap-3 rounded-tile p-2.5 pr-4 text-left lg:rounded-pill lg:px-5 xl:py-2 xl:pl-2; }
+  .picker-icon { @apply flex size-11 shrink-0 items-center justify-center rounded-pill bg-sand text-xl text-olive lg:hidden xl:flex; transition: background-color .2s ease-out, color .2s ease-out; }
+  .picker-value { @apply block truncate text-base text-ink; }
+  .picker-caret { @apply ml-auto shrink-0 text-base text-muted; transition: transform .35s var(--ease-spring); }
+  .picker-button[aria-expanded="true"] { @apply bg-sand; }
+  .picker-button[aria-expanded="true"] .picker-icon { @apply bg-olive text-on-olive; }
+
+  .picker-list {
+    @apply absolute bottom-full left-0 z-20 mb-4 w-full min-w-[260px] rounded-card border border-line bg-page p-2 text-ink;
+    box-shadow: 0 24px 60px -12px rgb(24 21 16 / .45), 0 4px 12px rgb(24 21 16 / .12);
+    visibility: hidden; opacity: 0; transform: translateY(10px) scale(.96); transform-origin: 32px 100%;
+    transition: opacity .16s ease-out, transform .35s var(--ease-spring), visibility 0s .16s;
+  }
+  .picker-list[data-open="true"] { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+  .picker-option { @apply flex cursor-pointer items-center gap-3 rounded-tile p-2 pr-4 text-[15px]; transition: background-color .15s ease-out, color .15s ease-out; }
+  .picker-option > :first-child { @apply flex size-10 shrink-0 items-center justify-center rounded-pill bg-sand text-xl text-olive; }
+  .picker-option > .ph-check { @apply ml-auto text-lg opacity-0; }
+  .picker-option[data-active="true"] { @apply bg-sand; }
+  .picker-option[data-active="true"] > :first-child { @apply bg-page; }
+  .picker-option[aria-selected="true"] { @apply bg-olive font-medium text-on-olive; }
+  .picker-option[aria-selected="true"] > :first-child { @apply bg-page/15 text-on-olive; }
+  .picker-option[aria-selected="true"] > .ph-check { @apply opacity-100; }
+  .picker-option[aria-selected="true"][data-active="true"] { @apply bg-ink; }
+
+  @media (hover: hover) { .picker-button:hover { @apply bg-sand; } .picker-button:not([aria-expanded="true"]):hover .picker-icon { @apply bg-page; } }
+  @media (prefers-reduced-motion: reduce) {
+    .picker-list { transform: none; }
+    .picker-caret { transition: none; }
+  }
+  .picker-button[aria-expanded="true"] .picker-caret { transform: rotate(180deg); }
+}
+
+/* Header menu below lg: grows from the menu button and can be reversed mid-way. */
+@layer components {
+  @media (width < 64rem) {
+    .site-nav { visibility: hidden; opacity: 0; transform: scale(.92); transform-origin: calc(100% - 32px) 0; transition: opacity .2s ease-out, transform .35s var(--ease-spring), visibility 0s .2s; }
+    .site-nav[data-open="true"] { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+  }
+  @media (width < 64rem) and (prefers-reduced-motion: reduce) {
+    .site-nav { transform: none; }
+  }
+}
+
+/* Projects page: wide tiles only in the unfiltered list, so every filter still fills its rows. */
+@layer components {
+  @media (width >= 48rem) { #project-list[data-filter="all"] > :nth-child(1) { grid-column: span 2; } }
+  @media (width >= 64rem) { #project-list[data-filter="all"] > :is(:nth-child(4), :nth-child(9)) { grid-column: span 2; } }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .on-image [class*="backdrop-blur"], .on-image .chip { backdrop-filter: none; }
+  .on-image .chip, .on-image .site-nav { background-color: var(--color-olive); }
+  @media (width < 64rem) { .on-image .site-nav { background-color: var(--color-page); } }
+}
+
+/* Motion: hidden start states exist only when JS runs and motion is allowed. */
+html.js-motion [data-reveal],
+html.js-motion [data-reveal-group] > * { opacity: 0; transform: translateY(28px); }
+html.js-motion [data-ring] path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+[data-parallax] { transform: scale(1.12); will-change: transform; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  [data-parallax] { transform: none; }
+}

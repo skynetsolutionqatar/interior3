@@ -1,0 +1,57 @@
+# Dependencies (restore with npm install)
+node_modules/
+
+# Logs and caches
+*.log
+.cache/
+.npm/
+.eslintcache
+*.tsbuildinfo
+
+# Test output and temporary files
+coverage/
+playwright-report/
+test-results/
+tmp/
+*.tmp
+*.bak
+*.orig
+
+# Archives and design source files
+*.zip
+*.rar
+*.7z
+*.psd
+*.fig
+
+# Local secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+*.pem
+*.key
+
+# Deploy tool folders
+.vercel/
+.netlify/
+.wrangler/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.idea/
+.vscode/
+*.code-workspace
+.directory
+
+# AI assistant settings
+.claude/
+CLAUDE.local.md
+.cursor/
+
+# assets/css/styles.css and assets/vendor/ are built files, but stay in git
+# on purpose: the site is served as plain files with no build step.
